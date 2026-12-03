@@ -2,4 +2,6 @@
     <string name="hello_world">From the Round world,\nHello, %1$s!</string>
     <string name="calories">"Калории (г): "</string>
     <string name="pageId">"id страницы: "</string>
+    <string name="loginHint">ivanov@mail.ru</string>
+    <string name="passwordHint">******</string>
 </resources>

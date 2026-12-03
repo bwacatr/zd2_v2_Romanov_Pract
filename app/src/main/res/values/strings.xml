@@ -21,4 +21,8 @@
     <string name="calories">"Калории (г): "</string>
     <string name="protein">"Белки (г): "</string>
     <string name="pageId">"id страницы: "</string>
+    <string name="loginHint">ivanov@mail.ru</string>
+    <string name="login">Login</string>
+    <string name="password">Password</string>
+    <string name="passwordHint">******</string>
 </resources>

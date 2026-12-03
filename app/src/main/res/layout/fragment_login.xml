@@ -5,32 +5,24 @@
     android:layout_height="match_parent"
     tools:context=".LoginFragment">
 
-    <ScrollView
+    <TextView
+        android:id="@+id/titleText"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content"
+        android:background="@color/tab"
+        android:text="@string/app_name"
+        android:textAlignment="center"
+        android:textSize="24sp" />
 
-<LinearLayout
-    android:orientation="vertical"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:orientation="vertical">
 
-
-
-        <TextView
-            android:id="@+id/titleText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/tab"
-            android:text="@string/app_name"
-            android:textAlignment="center"
-            android:textSize="24sp" />
-
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
 
         <LinearLayout
-            android:layout_centerHorizontal="true"
+
             android:id="@+id/loginContainer"
             android:layout_width="150dp"
             android:layout_height="wrap_content"
@@ -39,39 +31,42 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Login" />
+                android:text="@string/login" />
 
             <EditText
                 android:id="@+id/loginText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="ivanov@mail.ru"
+                android:hint="@string/loginHint"
                 android:textColorHint="@color/textHint" />
         </LinearLayout>
 
         <LinearLayout
-            android:layout_centerHorizontal="true"
+
             android:id="@+id/passwordContainer"
             android:layout_width="150dp"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/loginContainer"
+
             android:orientation="vertical">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Password" />
+                android:text="@string/password" />
 
             <EditText
                 android:id="@+id/passwordText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="******"
+                android:hint="@string/passwordHint"
                 android:textColorHint="@color/textHint" />
 
 
         </LinearLayout>
-    </RelativeLayout>
+
+
+    </LinearLayout>
+
 
 
 
@@ -84,12 +79,6 @@
         android:background="@color/tab"
 
         android:text="@string/enterBtn"
-        android:textSize="24dp" />
-</LinearLayout>
-
-    </ScrollView>
-
-
-
+        android:textSize="24sp" />
 
 </RelativeLayout>
