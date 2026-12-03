@@ -107,7 +107,7 @@ class LoginFragment : Fragment() {
             val fragmentTransaction: FragmentTransaction = fragmentManager.beginTransaction()
 
 
-            fragmentTransaction.replace(R.id.fragmentContainer, SelectorFragment())
+            fragmentTransaction.replace(R.id.fragmentContainer, InputFragment())
             fragmentTransaction.addToBackStack(LoginFragment.toString())
             fragmentTransaction.commit()
 
@@ -121,7 +121,7 @@ class LoginFragment : Fragment() {
             val fragmentTransaction: FragmentTransaction = fragmentManager.beginTransaction()
 
 
-            fragmentTransaction.replace(R.id.fragmentContainer, SelectorFragment())
+            fragmentTransaction.replace(R.id.fragmentContainer, InputFragment())
             fragmentTransaction.addToBackStack(LoginFragment.toString())
             fragmentTransaction.commit()
         }

@@ -103,7 +103,7 @@ class InputFragment : Fragment() {
                         //  выбирает, что меньше 10 или длина списка объектов
                         val count = minOf(10, results.length())
 
-                        for (i in 0..count) {
+                        for (i in 0 until count) {
                             val resultsObj = results.getJSONObject(i)
 
                             val title = resultsObj.getString("title")
