@@ -1,6 +1,7 @@
 package com.bignerdranch.android.zd2_v2_romanov_pract
 
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -67,6 +68,7 @@ class OutputFragment : Fragment() {
 
         lifecycleScope.launch{
             recipes = Dependencies.recipeRepository.getRecipes()
+            Log.d("MyLog", "Loaded ${recipes.size} recipes from DB")
             adapter.useList(recipes)
 
         }
@@ -78,7 +80,9 @@ class OutputFragment : Fragment() {
 
             if (view.findViewById<EditText>(R.id.enterId).text.toString().isBlank() ||
                 view.findViewById<EditText>(R.id.enterTitle).text.toString().isBlank() ||
-                view.findViewById<EditText>(R.id.enterPageId).text.toString().isBlank())
+                view.findViewById<EditText>(R.id.enterPageId).text.toString().isBlank() ||
+                view.findViewById<EditText>(R.id.enterProtein).text.toString().isBlank() ||
+                view.findViewById<EditText>(R.id.enterCalories).text.toString().isBlank())
             {
                 val alert = AlertDialog.Builder(requireContext())
                     .setTitle("Ошибка")
@@ -93,10 +97,17 @@ class OutputFragment : Fragment() {
             val recipeTitle = view.findViewById<EditText>(R.id.enterTitle).text.toString()
             val recipePageId = view.findViewById<EditText>(R.id.enterPageId).text.toString()
 
+            val caloriesText = view.findViewById<EditText>(R.id.enterCalories).text.toString()
+            val proteinText = view.findViewById<EditText>(R.id.enterProtein).text.toString()
+
+            if (caloriesText.toDoubleOrNull() == null || proteinText.toDoubleOrNull() == null )
+            {
+                return@setOnClickListener
+            }
 
 
 
-            val recipe = Recipe(recipePageId,recipeTitle,recipeId)
+            val recipe = Recipe(recipePageId,recipeTitle,caloriesText.toDouble(),proteinText.toDouble(),recipeId)
 
             lifecycleScope.launch {
                 Dependencies.recipeRepository.updateOrInsertRecipe(recipe)

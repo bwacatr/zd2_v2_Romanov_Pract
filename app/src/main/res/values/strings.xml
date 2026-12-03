@@ -18,4 +18,7 @@
     <string name="EnterDishTitleHint">Pasta</string>
     <string name="DeleteBtn">Удалить</string>
     <string name="UpsertBtn">Обновить/Добавить</string>
+    <string name="calories">"Калории (г): "</string>
+    <string name="protein">"Белки (г): "</string>
+    <string name="pageId">"id страницы: "</string>
 </resources>

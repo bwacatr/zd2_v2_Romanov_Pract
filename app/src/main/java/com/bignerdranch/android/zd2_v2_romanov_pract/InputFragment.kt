@@ -57,6 +57,7 @@ class InputFragment : Fragment() {
     {
         val apiKey = "&apiKey=d7941dceb122401d84919919eb0e2034"
         val url = "https://api.spoonacular.com/recipes/complexSearch?"
+        val nutrition = "&addRecipeNutrition=true"
         var query = ""
 
         Dependencies.init(requireContext())
@@ -73,9 +74,9 @@ class InputFragment : Fragment() {
             return
         }
 
-        query = queryText.text.toString()
+        query = "query="+queryText.text.toString()
 
-        val fullQuery = url+query+apiKey
+        val fullQuery = url+query+nutrition+apiKey
 
         val queue = Volley.newRequestQueue(requireContext())
         val stringRequest = StringRequest(
@@ -103,18 +104,34 @@ class InputFragment : Fragment() {
                         //  выбирает, что меньше 10 или длина списка объектов
                         val count = minOf(10, results.length())
 
-                        for (i in 0..count) {
+                        for (i in 0 until count) {
                             val resultsObj = results.getJSONObject(i)
 
                             val title = resultsObj.getString("title")
                             val recipeId = resultsObj.getString("id")
 
+                            val nutritionObj = resultsObj.getJSONObject("nutrition")
+                            val nutrientsArray = nutritionObj.getJSONArray("nutrients")
 
-                            val recipe = Recipe(recipeId,title)
+                            var calories = 0.0
+                            var protein = 0.0
+
+                            for (j in 0 until nutrientsArray.length())
+                            {
+                                val nutrient = nutrientsArray.getJSONObject(j)
+                                when(nutrient.getString("name")){
+                                    "Calories" -> calories = nutrient.getDouble("amount")
+                                    "Protein" -> protein = nutrient.getDouble("amount")
+                                }
+                            }
+
+
+                            val recipe = Recipe(recipeId,title,calories,protein)
                             Dependencies.recipeRepository.updateOrInsertRecipe(recipe)
+
                         }
 
-                        Log.d("MyLog", "Сохранено книг:$count")
+                        Log.d("MyLog", "Сохранено рецептов: $count")
 
                         // переходим на OutputFragment
                         parentFragmentManager.beginTransaction()

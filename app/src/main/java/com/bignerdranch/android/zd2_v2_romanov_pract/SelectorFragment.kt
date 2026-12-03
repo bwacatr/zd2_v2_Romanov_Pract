@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.ImageButton
 import androidx.fragment.app.FragmentTransaction
 
 // TODO: Rename parameter arguments, choose names that match
@@ -23,7 +24,7 @@ class SelectorFragment : Fragment() {
     private var param1: String? = null
     private var param2: String? = null
 
-    lateinit var button : Button
+    lateinit var button : ImageButton
 
 
 

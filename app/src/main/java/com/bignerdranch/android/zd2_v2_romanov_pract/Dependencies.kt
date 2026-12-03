@@ -7,7 +7,7 @@ import androidx.room.RoomDatabase
 
 @Database(
     entities = [Recipe::class],
-    version = 1
+    version = 2
 )
 
 abstract class RecipeDatabase: RoomDatabase() {
@@ -25,6 +25,7 @@ object Dependencies {
 
     private  val recipeDatabase: RecipeDatabase by lazy {
         Room.databaseBuilder(applicationContext, RecipeDatabase::class.java, "database.db")
+            .fallbackToDestructiveMigration()
             .build()
     }
 

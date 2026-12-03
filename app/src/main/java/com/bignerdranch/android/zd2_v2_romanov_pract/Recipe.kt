@@ -4,4 +4,4 @@ import androidx.room.PrimaryKey
 
 @Entity
 
-data class Recipe(val pageId:String, val title: String, @PrimaryKey(autoGenerate = true) val id: Int = 0)
+data class Recipe(val pageId:String, val title: String, val calories : Double,val protein : Double, @PrimaryKey(autoGenerate = true) val id: Int = 0)
