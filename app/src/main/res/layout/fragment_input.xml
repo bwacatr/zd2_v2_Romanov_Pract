@@ -5,14 +5,8 @@
     android:layout_height="match_parent"
     tools:context=".InputFragment">
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
 
-        <LinearLayout
-            android:orientation="vertical"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+
 
 
 
@@ -25,11 +19,10 @@
                 android:textAlignment="center"
                 android:textSize="24sp" />
 
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent">
+
 
                 <LinearLayout
+                    android:layout_centerVertical="true"
                     android:layout_centerHorizontal="true"
                     android:id="@+id/loginContainer"
                     android:layout_width="150dp"
@@ -39,28 +32,28 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Введите блюдо" />
+                        android:text="@string/enterQuery" />
 
                     <EditText
-                        android:id="@+id/loginText"
+                        android:id="@+id/queryText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Pasta"
+                        android:hint="@string/queryHint"
                         android:textColorHint="@color/textHint" />
                 </LinearLayout>
 
 
-            </RelativeLayout>
 
 
 
 
-        </LinearLayout>
 
-    </ScrollView>
+
+
+
 
     <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/enterBtn"
+        android:id="@+id/queryBtn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
